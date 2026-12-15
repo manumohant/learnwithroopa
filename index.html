@@ -64,6 +64,26 @@
     .top-note { text-align: right; }
     .top-note span { color: #b53c2b; }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .motion-button {
+      padding: 8px 10px;
+      border: 1px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: .7rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .motion-button:focus-visible { outline: 3px solid #a43525; outline-offset: 4px; }
+
     .hero {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -132,6 +152,15 @@
 
     .art-wrap { position: relative; padding: 22px 18px 0 0; }
 
+    .art-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -10px -8px 16px 24px;
+      background: var(--blue);
+      border: 2px solid var(--ink);
+      transform: rotate(-4deg);
+    }
+
     .art-panel {
       position: relative;
       overflow: hidden;
@@ -186,13 +215,47 @@
       transform: rotate(-5deg);
     }
 
+    .spark {
+      position: absolute;
+      z-index: 2;
+      color: #b53c2b;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .spark-one { top: 24%; right: -15px; }
+    .spark-two { bottom: 12%; left: -20px; color: #a63b2c; font-size: 2rem; }
+
+    .film-strip {
+      overflow: hidden;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      background: var(--red);
+      color: var(--ink);
+    }
+
+    .film-track {
+      display: flex;
+      width: max-content;
+    }
+
+    .film-track span {
+      flex: none;
+      padding: 13px 0;
+      font-size: .75rem;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
     .bottom-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 20px;
       padding: 25px 0 32px;
-      border-top: 2px solid var(--ink);
     }
 
     .bottom-strip p { margin: 0; }
@@ -200,9 +263,60 @@
     .footer-note span { color: #b53c2b; }
     .little-star { color: #bb402d; font-size: 1.4rem; }
 
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy { animation: scene-enter .8s ease-out both; }
+      .art-wrap { animation: scene-enter 1s .15s ease-out both; }
+      .art-panel { animation: portrait-float 5s ease-in-out infinite; }
+      .art-panel img { animation: portrait-zoom 8s ease-in-out infinite; }
+      .speech { animation: bubble-float 3s ease-in-out infinite; }
+      .art-label { animation: label-float 4s ease-in-out infinite; }
+      .spark { animation: sparkle 2.8s ease-in-out infinite; }
+      .spark-two { animation-delay: -1.4s; }
+      .film-track { animation: credits-roll 24s linear infinite; }
+
+      @keyframes scene-enter {
+        from { opacity: 0; transform: translateY(24px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @keyframes portrait-float {
+        0%, 100% { transform: rotate(2deg) translateY(0); }
+        50% { transform: rotate(.5deg) translateY(-8px); }
+      }
+
+      @keyframes portrait-zoom {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.035); }
+      }
+
+      @keyframes bubble-float {
+        0%, 100% { transform: rotate(-9deg) translateY(0); }
+        50% { transform: rotate(-5deg) translateY(-7px); }
+      }
+
+      @keyframes label-float {
+        0%, 100% { transform: rotate(-5deg) translateY(0); }
+        50% { transform: rotate(-2deg) translateY(-5px); }
+      }
+
+      @keyframes sparkle {
+        0%, 100% { transform: scale(.8) rotate(-12deg); opacity: .7; }
+        50% { transform: scale(1.1) rotate(12deg); opacity: 1; }
+      }
+
+      @keyframes credits-roll {
+        to { transform: translateX(-50%); }
+      }
+
+      .motion-paused *, .motion-paused *::before, .motion-paused *::after {
+        animation-play-state: paused !important;
+      }
+    }
+
     @media (max-width: 760px) {
       .page { padding: 0 7%; }
       .topbar { min-height: 78px; }
+      .top-actions { gap: 10px; }
       .top-note { font-size: .62rem; }
       .hero { grid-template-columns: 1fr; gap: 45px; padding: 55px 0 65px; }
       h1 { font-size: clamp(4.2rem, 17vw, 7rem); }
@@ -213,6 +327,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .greeting-button { transition: none; }
+      .motion-button { display: none; }
     }
   </style>
 </head>
@@ -220,7 +335,10 @@
   <div class="page">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Learn with Roopa, home">Learn<br><span>with Roopa.</span></a>
-      <p class="top-note">A little corner for <span>curious minds</span> &#10038;</p>
+      <div class="top-actions">
+        <p class="top-note">A little corner for <span>curious minds</span> &#10038;</p>
+        <button class="motion-button" id="motion-button" type="button">Pause motion</button>
+      </div>
     </header>
 
     <main id="home" class="hero">
@@ -238,6 +356,8 @@
       </div>
 
       <div class="art-wrap">
+        <span class="spark spark-one" aria-hidden="true">&#10038;</span>
+        <span class="spark spark-two" aria-hidden="true">&#10038;</span>
         <div class="speech">Hello! Welcome to my channel!</div>
         <div class="art-panel">
           <img src="roopa-caricature.png" alt="A comic-style portrait of Roopa smiling and waving hello" width="1254" height="1254">
@@ -245,6 +365,13 @@
         <div class="art-label tag">Your learning buddy &#10038;</div>
       </div>
     </main>
+
+    <div class="film-strip" aria-hidden="true">
+      <div class="film-track">
+        <span>&#10038; Stay curious &nbsp; &#10038; Keep learning &nbsp; &#10038; Dream big &nbsp; &#10038; Learn with Roopa &nbsp; </span>
+        <span>&#10038; Stay curious &nbsp; &#10038; Keep learning &nbsp; &#10038; Dream big &nbsp; &#10038; Learn with Roopa &nbsp; </span>
+      </div>
+    </div>
 
     <footer class="bottom-strip">
       <p class="footer-note">Made for curious minds <span>&amp; big ideas.</span></p>
@@ -255,6 +382,12 @@
   <script>
     const greetingButton = document.getElementById("greeting-button");
     const soundStatus = document.getElementById("sound-status");
+    const motionButton = document.getElementById("motion-button");
+
+    motionButton.addEventListener("click", () => {
+      const paused = document.body.classList.toggle("motion-paused");
+      motionButton.textContent = paused ? "Play motion" : "Pause motion";
+    });
 
     if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
       greetingButton.addEventListener("click", () => {

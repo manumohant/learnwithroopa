@@ -126,7 +126,7 @@
       line-height: 1.65;
     }
 
-    .greeting-button {
+    .work-link {
       display: inline-flex;
       align-items: center;
       gap: 14px;
@@ -139,16 +139,13 @@
       font: inherit;
       font-size: .88rem;
       font-weight: 900;
+      text-decoration: none;
       cursor: pointer;
       transition: transform .15s, box-shadow .15s;
     }
 
-    .greeting-button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
-    .greeting-button:focus-visible { outline: 3px solid #a43525; outline-offset: 6px; }
-    .greeting-button:disabled { cursor: not-allowed; opacity: .7; }
-    .sound-icon { font-size: 1.2rem; line-height: 1; }
-    .sound-note { margin: 15px 0 0; font-size: .78rem; font-weight: 700; }
-    .sound-status { min-height: 1.3em; margin: 5px 0 0; font-size: .8rem; }
+    .work-link:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    .work-link:focus-visible { outline: 3px solid #a43525; outline-offset: 6px; }
 
     .art-wrap { position: relative; padding: 22px 18px 0 0; }
 
@@ -326,7 +323,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .greeting-button { transition: none; }
+      .work-link { transition: none; }
       .motion-button { display: none; }
     }
   </style>
@@ -346,13 +343,10 @@
         <p class="eyebrow">Hey there, friend!</p>
         <h1>Come learn <span>with me.</span></h1>
         <p class="intro">A little curiosity can take you a long way. I'm so happy you're here &mdash; let's learn, grow, and have some fun together!</p>
-        <button class="greeting-button" id="greeting-button" type="button">
-          <span class="sound-icon" aria-hidden="true">&#9835;</span>
-          Hear my hello
+        <a class="work-link" href="works.html">
+          Explore our work
           <span aria-hidden="true">&rarr;</span>
-        </button>
-        <p class="sound-note">A little hello, just for you. Sound on!</p>
-        <p class="sound-status" id="sound-status" role="status"></p>
+        </a>
       </div>
 
       <div class="art-wrap">
@@ -380,8 +374,6 @@
   </div>
 
   <script>
-    const greetingButton = document.getElementById("greeting-button");
-    const soundStatus = document.getElementById("sound-status");
     const motionButton = document.getElementById("motion-button");
 
     motionButton.addEventListener("click", () => {
@@ -389,20 +381,6 @@
       motionButton.textContent = paused ? "Play motion" : "Pause motion";
     });
 
-    if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
-      greetingButton.addEventListener("click", () => {
-        window.speechSynthesis.cancel();
-        const greeting = new SpeechSynthesisUtterance("Hello! Welcome to my channel, Learn with Roopa.");
-        greeting.lang = "en-US";
-        greeting.onstart = () => { soundStatus.textContent = "Playing your greeting."; };
-        greeting.onend = () => { soundStatus.textContent = ""; };
-        greeting.onerror = () => { soundStatus.textContent = "Sorry, the greeting could not be played on this device."; };
-        window.speechSynthesis.speak(greeting);
-      });
-    } else {
-      greetingButton.disabled = true;
-      soundStatus.textContent = "Spoken greetings aren't supported in this browser.";
-    }
   </script>
 </body>
 </html>

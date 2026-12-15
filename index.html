@@ -3,12 +3,273 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Learn with Roopa</title>
+  <meta name="theme-color" content="#f7e9c9">
+  <meta name="description" content="Welcome to Learn with Roopa, a happy little corner for curious minds.">
+  <title>Learn with Roopa | Come learn with me!</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29231f;
+      --paper: #f9f1dc;
+      --red: #ef5c46;
+      --yellow: #ffd35a;
+      --blue: #a7d5d4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: #f7e9c9;
+      background-image: radial-gradient(#dfcda8 1px, transparent 1px);
+      background-size: 15px 15px;
+      font-family: "Trebuchet MS", Arial, sans-serif;
+    }
+
+    .page {
+      max-width: 1440px;
+      margin: auto;
+      padding: 0 6%;
+    }
+
+    .topbar {
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .brand {
+      color: inherit;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1.08rem;
+      letter-spacing: -.05em;
+      line-height: .95;
+      text-transform: uppercase;
+    }
+
+    .brand span { color: #b53c2b; }
+
+    .top-note, .eyebrow, .tag, .footer-note {
+      font-size: .73rem;
+      font-weight: 900;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .top-note { text-align: right; }
+    .top-note span { color: #b53c2b; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(30px, 5vw, 78px);
+      align-items: center;
+      padding: clamp(55px, 7vw, 100px) 0 80px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 24px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 27px;
+      height: 3px;
+      background: var(--red);
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 700px;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(4.5rem, 8.8vw, 8.5rem);
+      font-weight: 900;
+      letter-spacing: -.035em;
+      line-height: .88;
+      text-transform: uppercase;
+    }
+
+    h1 span { color: #c7402f; }
+
+    .intro {
+      max-width: 440px;
+      margin: 26px 0 30px;
+      font-size: clamp(1.05rem, 1.45vw, 1.22rem);
+      line-height: 1.65;
+    }
+
+    .greeting-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 21px;
+      border: 2px solid var(--ink);
+      border-radius: 2px;
+      background: var(--yellow);
+      box-shadow: 5px 5px 0 var(--ink);
+      color: var(--ink);
+      font: inherit;
+      font-size: .88rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .greeting-button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+    .greeting-button:focus-visible { outline: 3px solid #a43525; outline-offset: 6px; }
+    .greeting-button:disabled { cursor: not-allowed; opacity: .7; }
+    .sound-icon { font-size: 1.2rem; line-height: 1; }
+    .sound-note { margin: 15px 0 0; font-size: .78rem; font-weight: 700; }
+    .sound-status { min-height: 1.3em; margin: 5px 0 0; font-size: .8rem; }
+
+    .art-wrap { position: relative; padding: 22px 18px 0 0; }
+
+    .art-panel {
+      position: relative;
+      overflow: hidden;
+      border: 3px solid var(--ink);
+      background: var(--paper);
+      box-shadow: 9px 9px 0 var(--ink);
+      transform: rotate(2deg);
+    }
+
+    .art-panel img { display: block; width: 100%; height: auto; }
+
+    .speech {
+      position: absolute;
+      z-index: 1;
+      top: -14px;
+      left: -28px;
+      max-width: 205px;
+      padding: 17px 19px;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: #fffdf5;
+      box-shadow: 4px 4px 0 var(--ink);
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.4rem);
+      line-height: 1.05;
+      text-align: center;
+      text-transform: uppercase;
+      transform: rotate(-9deg);
+    }
+
+    .speech::after {
+      content: "";
+      position: absolute;
+      bottom: -13px;
+      right: 36px;
+      width: 18px;
+      height: 18px;
+      border-right: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      background: #fffdf5;
+      transform: rotate(45deg);
+    }
+
+    .art-label {
+      position: absolute;
+      right: -5px;
+      bottom: 24px;
+      padding: 10px 15px;
+      border: 2px solid var(--ink);
+      background: var(--yellow);
+      box-shadow: 4px 4px 0 var(--ink);
+      transform: rotate(-5deg);
+    }
+
+    .bottom-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 25px 0 32px;
+      border-top: 2px solid var(--ink);
+    }
+
+    .bottom-strip p { margin: 0; }
+    .footer-note { line-height: 1.5; }
+    .footer-note span { color: #b53c2b; }
+    .little-star { color: #bb402d; font-size: 1.4rem; }
+
+    @media (max-width: 760px) {
+      .page { padding: 0 7%; }
+      .topbar { min-height: 78px; }
+      .top-note { font-size: .62rem; }
+      .hero { grid-template-columns: 1fr; gap: 45px; padding: 55px 0 65px; }
+      h1 { font-size: clamp(4.2rem, 17vw, 7rem); }
+      .art-wrap { width: min(100%, 560px); margin: 0 auto; padding-left: 12px; }
+      .speech { left: -4px; max-width: 155px; }
+      .bottom-strip { align-items: flex-start; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .greeting-button { transition: none; }
+    }
+  </style>
 </head>
 <body>
-  <main>
-    <h1>Learn with Roopa</h1>
-    <p>Welcome! Our website is coming soon.</p>
-  </main>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Learn with Roopa, home">Learn<br><span>with Roopa.</span></a>
+      <p class="top-note">A little corner for <span>curious minds</span> &#10038;</p>
+    </header>
+
+    <main id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Hey there, friend!</p>
+        <h1>Come learn <span>with me.</span></h1>
+        <p class="intro">A little curiosity can take you a long way. I'm so happy you're here &mdash; let's learn, grow, and have some fun together!</p>
+        <button class="greeting-button" id="greeting-button" type="button">
+          <span class="sound-icon" aria-hidden="true">&#9835;</span>
+          Hear my hello
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="sound-note">A little hello, just for you. Sound on!</p>
+        <p class="sound-status" id="sound-status" role="status"></p>
+      </div>
+
+      <div class="art-wrap">
+        <div class="speech">Hello! Welcome to my channel!</div>
+        <div class="art-panel">
+          <img src="roopa-caricature.png" alt="A comic-style portrait of Roopa smiling and waving hello" width="1254" height="1254">
+        </div>
+        <div class="art-label tag">Your learning buddy &#10038;</div>
+      </div>
+    </main>
+
+    <footer class="bottom-strip">
+      <p class="footer-note">Made for curious minds <span>&amp; big ideas.</span></p>
+      <p class="footer-note">Learn with Roopa <span class="little-star" aria-hidden="true">&#10038;</span></p>
+    </footer>
+  </div>
+
+  <script>
+    const greetingButton = document.getElementById("greeting-button");
+    const soundStatus = document.getElementById("sound-status");
+
+    if ("speechSynthesis" in window && "SpeechSynthesisUtterance" in window) {
+      greetingButton.addEventListener("click", () => {
+        window.speechSynthesis.cancel();
+        const greeting = new SpeechSynthesisUtterance("Hello! Welcome to my channel, Learn with Roopa.");
+        greeting.lang = "en-US";
+        greeting.onstart = () => { soundStatus.textContent = "Playing your greeting."; };
+        greeting.onend = () => { soundStatus.textContent = ""; };
+        greeting.onerror = () => { soundStatus.textContent = "Sorry, the greeting could not be played on this device."; };
+        window.speechSynthesis.speak(greeting);
+      });
+    } else {
+      greetingButton.disabled = true;
+      soundStatus.textContent = "Spoken greetings aren't supported in this browser.";
+    }
+  </script>
 </body>
 </html>

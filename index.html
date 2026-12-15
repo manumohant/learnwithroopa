@@ -64,26 +64,6 @@
     .top-note { text-align: right; }
     .top-note span { color: #b53c2b; }
 
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .motion-button {
-      padding: 8px 10px;
-      border: 1px solid var(--ink);
-      background: var(--paper);
-      color: var(--ink);
-      font: inherit;
-      font-size: .7rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .motion-button:focus-visible { outline: 3px solid #a43525; outline-offset: 4px; }
-
     .hero {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -132,7 +112,7 @@
       gap: 14px;
       padding: 16px 21px;
       border: 2px solid var(--ink);
-      border-radius: 2px;
+      border-radius: 12px;
       background: var(--yellow);
       box-shadow: 5px 5px 0 var(--ink);
       color: var(--ink);
@@ -146,6 +126,27 @@
 
     .work-link:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
     .work-link:focus-visible { outline: 3px solid #a43525; outline-offset: 6px; }
+
+    .invitation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .invitation li {
+      padding: 7px 12px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: #d7eddf;
+      font-size: .8rem;
+      font-weight: 900;
+    }
+
+    .invitation li:nth-child(2) { background: #ffe6a4; }
+    .invitation li:nth-child(3) { background: #f7c9c1; }
 
     .art-wrap { position: relative; padding: 22px 18px 0 0; }
 
@@ -223,6 +224,27 @@
 
     .spark-one { top: 24%; right: -15px; }
     .spark-two { bottom: 12%; left: -20px; color: #a63b2c; font-size: 2rem; }
+
+    .learning-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-bottom: 65px;
+    }
+
+    .learning-card {
+      padding: 24px;
+      border: 2px solid var(--ink);
+      border-radius: 18px;
+      background: #d7eddf;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+
+    .learning-card:nth-child(2) { background: #ffe6a4; }
+    .learning-card:nth-child(3) { background: #f7c9c1; }
+    .learning-card .card-icon { font-size: 1.8rem; line-height: 1; }
+    .learning-card h2 { margin: 15px 0 8px; font-size: 1.3rem; }
+    .learning-card p { margin: 0; line-height: 1.5; }
 
     .film-strip {
       overflow: hidden;
@@ -304,27 +326,23 @@
       @keyframes credits-roll {
         to { transform: translateX(-50%); }
       }
-
-      .motion-paused *, .motion-paused *::before, .motion-paused *::after {
-        animation-play-state: paused !important;
-      }
     }
 
     @media (max-width: 760px) {
       .page { padding: 0 7%; }
       .topbar { min-height: 78px; }
-      .top-actions { gap: 10px; }
       .top-note { font-size: .62rem; }
       .hero { grid-template-columns: 1fr; gap: 45px; padding: 55px 0 65px; }
       h1 { font-size: clamp(4.2rem, 17vw, 7rem); }
       .art-wrap { width: min(100%, 560px); margin: 0 auto; padding-left: 12px; }
       .speech { left: -4px; max-width: 155px; }
+      .learning-steps { grid-template-columns: 1fr; gap: 14px; padding-bottom: 50px; }
+      .learning-card { padding: 20px; }
       .bottom-strip { align-items: flex-start; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .work-link { transition: none; }
-      .motion-button { display: none; }
     }
   </style>
 </head>
@@ -332,21 +350,23 @@
   <div class="page">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Learn with Roopa, home">Learn<br><span>with Roopa.</span></a>
-      <div class="top-actions">
-        <p class="top-note">A little corner for <span>curious minds</span> &#10038;</p>
-        <button class="motion-button" id="motion-button" type="button">Pause motion</button>
-      </div>
+      <p class="top-note">A little corner for <span>curious minds</span> &#10038;</p>
     </header>
 
     <main id="home" class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Hey there, friend!</p>
-        <h1>Come learn <span>with me.</span></h1>
-        <p class="intro">A little curiosity can take you a long way. I'm so happy you're here &mdash; let's learn, grow, and have some fun together!</p>
+        <h1>Come learn <span>with Roopa</span></h1>
+        <p class="intro">Hi, I'm Roopa! Bring your questions and your imagination. We'll learn new things, try ideas, and have fun along the way!</p>
         <a class="work-link" href="works.html">
-          Explore our work
+          See what we made
           <span aria-hidden="true">&rarr;</span>
         </a>
+        <ul class="invitation" aria-label="Our learning adventure">
+          <li>Wonder</li>
+          <li>Try</li>
+          <li>Create</li>
+        </ul>
       </div>
 
       <div class="art-wrap">
@@ -360,6 +380,24 @@
       </div>
     </main>
 
+    <section class="learning-steps" aria-label="Learning together">
+      <article class="learning-card">
+        <span class="card-icon" aria-hidden="true">&#10024;</span>
+        <h2>Be curious</h2>
+        <p>Every great idea starts with a question. What's yours?</p>
+      </article>
+      <article class="learning-card">
+        <span class="card-icon" aria-hidden="true">&#9999;&#65039;</span>
+        <h2>Give it a try</h2>
+        <p>It's okay to make mistakes. That's how we learn!</p>
+      </article>
+      <article class="learning-card">
+        <span class="card-icon" aria-hidden="true">&#127775;</span>
+        <h2>Celebrate progress</h2>
+        <p>Big or small, every step is worth cheering for.</p>
+      </article>
+    </section>
+
     <div class="film-strip" aria-hidden="true">
       <div class="film-track">
         <span>&#10038; Stay curious &nbsp; &#10038; Keep learning &nbsp; &#10038; Dream big &nbsp; &#10038; Learn with Roopa &nbsp; </span>
@@ -372,15 +410,5 @@
       <p class="footer-note">Learn with Roopa <span class="little-star" aria-hidden="true">&#10038;</span></p>
     </footer>
   </div>
-
-  <script>
-    const motionButton = document.getElementById("motion-button");
-
-    motionButton.addEventListener("click", () => {
-      const paused = document.body.classList.toggle("motion-paused");
-      motionButton.textContent = paused ? "Play motion" : "Pause motion";
-    });
-
-  </script>
 </body>
 </html>

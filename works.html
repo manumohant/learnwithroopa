@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f7e9c9">
-  <meta name="description" content="Explore projects and creations from Roopa and her students.">
+  <meta name="description" content="Explore projects and creations from Roopasree Koicherry (Roopa) and her students at Learn with Roopa.">
+  <link rel="canonical" href="https://learnwithroopa.com/works.html">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-65PM6QB868"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -361,7 +362,7 @@
     function showPhoto(index) {
       currentIndex = (index + currentWork.images.length) % currentWork.images.length;
       stageImage.src = imageUrl(currentWork.images[currentIndex]);
-      stageImage.alt = `${currentWork.title}, photo ${currentIndex + 1} of ${currentWork.images.length}`;
+      stageImage.alt = `${currentWork.title}, photo ${currentIndex + 1} of ${currentWork.images.length} in Roopasree Koicherry's gallery`;
       thumbs.querySelectorAll("button").forEach((button, i) => {
         button.setAttribute("aria-current", String(i === currentIndex));
       });
